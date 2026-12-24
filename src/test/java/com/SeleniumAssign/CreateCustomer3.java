@@ -6,6 +6,7 @@ import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
+import com.SeleniumUtility.ConfigReader;
 import com.SeleniumUtility.Utility;
 
 public class CreateCustomer3 {
@@ -16,11 +17,13 @@ public class CreateCustomer3 {
 		Utility.startup("ch");
 
 		// Open login page
-		Utility.openURL("https://online.actitime.com/snk/login.do");
+		ConfigReader.loadProperties();
+
+		Utility.driver.get(ConfigReader.getProperty("url"));
 
 		// Login
-		Utility.sendKeys(By.id("username"), "dpshashank99@gmail.com");
-		Utility.sendKeys(By.name("pwd"), "64426442");
+		Utility.driver.findElement(By.id("username")).sendKeys(ConfigReader.getProperty("username"));
+		Utility.driver.findElement(By.name("pwd")).sendKeys(ConfigReader.getProperty("password"));
 		Utility.click(By.id("loginButton"));
 
 		// Navigate to Customers & Projects
